@@ -1,0 +1,65 @@
+<Window x:Class="MachineOrderSystem.Client.Views.ReportsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Аналитические отчеты" Height="700" Width="1000" WindowStartupLocation="CenterScreen" Background="#F4F6F8">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Шапка -->
+        <Border Background="White" CornerRadius="8" Padding="20" Margin="0,0,0,15">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Image Source="logo.png" Width="60" Height="60" Margin="0,0,20,0" Stretch="Uniform"/>
+                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                    <TextBlock Text="ОАО «Машиностроительный завод»" FontSize="20" FontWeight="Bold" Foreground="#2E7D32"/>
+                    <TextBlock Text="Аналитический отчет по себестоимости" FontSize="14" Foreground="#607D8B" Margin="0,5,0,0"/>
+                    <TextBlock x:Name="DateText" FontSize="12" Foreground="#90A4AE" Margin="0,5,0,0"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Панель поиска и кнопок -->
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,15">
+            <TextBlock Text="Поиск (Заказ/Компания):" VerticalAlignment="Center" Margin="0,0,10,0"/>
+            <TextBox x:Name="SearchBox" Width="250" Height="30" TextChanged="SearchBox_TextChanged" Margin="0,0,20,0"/>
+
+            <Button Content="Обновить" Width="120" Height="30" Click="Refresh_Click" Background="#607D8B" Foreground="White" Margin="0,0,10,0"/>
+            <Button Content="Экспорт в WORD" Width="150" Height="30" Click="ExportWord_Click" Background="#4CAF50" Foreground="White" FontWeight="Bold"/>
+        </StackPanel>
+
+        <!-- Таблица -->
+        <Border Grid.Row="2" Background="White" CornerRadius="8" Padding="10">
+            <DataGrid x:Name="OrdersGrid" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="№ Заказа" Binding="{Binding OrderNumber}" Width="120"/>
+                    <DataGridTextColumn Header="Компания" Binding="{Binding CompanyName}" Width="*"/>
+                    <DataGridTextColumn Header="Продукт" Binding="{Binding Product.Name}" Width="150"/>
+                    <DataGridTextColumn Header="Кол-во" Binding="{Binding Quantity}" Width="70"/>
+                    <DataGridTextColumn Header="Себестоимость" Binding="{Binding NormCost, StringFormat=\{0:N2\} р.}" Width="120"/>
+                    <DataGridTextColumn Header="Итоговая" Binding="{Binding TotalPrice, StringFormat=\{0:N2\} р.}" Width="120"/>
+                    <DataGridTextColumn Header="Статус" Binding="{Binding Status}" Width="120"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+
+        <!-- Подпись -->
+        <Border Grid.Row="3" Background="White" CornerRadius="8" Padding="20" Margin="0,15,0,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="Главный экономист: _______________________" FontSize="14" VerticalAlignment="Bottom"/>
+                <TextBlock Grid.Column="1" Text="Дата: ______________" FontSize="14" VerticalAlignment="Bottom" Margin="20,0,0,0"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

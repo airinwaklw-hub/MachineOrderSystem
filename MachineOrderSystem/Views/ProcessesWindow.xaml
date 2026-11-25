@@ -1,0 +1,35 @@
+<Window x:Class="MachineOrderSystem.Client.Views.ProcessesWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Справочник технологических процессов" Height="500" Width="950" 
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <ScrollViewer Grid.Row="0" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled" Margin="0,0,0,15">
+            <WrapPanel VerticalAlignment="Center">
+                <TextBlock Text="Процесс:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                <TextBox x:Name="NameBox" Width="130" Height="25" Margin="0,0,10,0"/>
+
+                <TextBlock Text="Подразделение:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                <TextBox x:Name="DeptBox" Width="120" Height="25" Margin="0,0,10,0"/>
+
+                <TextBlock Text="Время (ч):" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                <TextBox x:Name="TimeBox" Width="50" Height="25" Margin="0,0,10,0" Text="1.0"/>
+
+                <TextBlock Text="Стоимость часа:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                <TextBox x:Name="CostBox" Width="70" Height="25" Margin="0,0,15,0" Text="500.0"/>
+
+                <Button Content="Добавить" MinWidth="80" Height="30" Click="AddProcess_Click" Background="#4CAF50" Foreground="White" Margin="0,0,10,0" Padding="10,0"/>
+                <Button Content="Изменить" MinWidth="80" Height="30" Click="EditProcess_Click" Background="#FF9800" Foreground="White" Margin="0,0,10,0" Padding="10,0"/>
+                <Button Content="Удалить" MinWidth="80" Height="30" Click="DeleteProcess_Click" Background="#F44336" Foreground="White" Margin="0,0,10,0" Padding="10,0"/>
+                <Button Content="Обновить" MinWidth="80" Height="30" Click="Refresh_Click" Padding="10,0"/>
+            </WrapPanel>
+        </ScrollViewer>
+
+        <DataGrid x:Name="ProcessesGrid" Grid.Row="1" AutoGenerateColumns="True" IsReadOnly="True" SelectionMode="Single" Background="#FAFAFA" VerticalScrollBarVisibility="Auto"/>
+    </Grid>
+</Window>

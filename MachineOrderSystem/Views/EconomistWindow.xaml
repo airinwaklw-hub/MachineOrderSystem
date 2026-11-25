@@ -1,0 +1,52 @@
+<Window x:Class="MachineOrderSystem.Client.Views.EconomistWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Панель экономиста" Height="800" Width="1300" WindowStartupLocation="CenterScreen" 
+        Background="#F4F6F8">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="260"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0" Background="#2E7D32">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Row="0" Margin="20,30,20,20" HorizontalAlignment="Center">
+                    <TextBlock Text="Машиностроение" Foreground="White" FontSize="20" FontWeight="Bold" HorizontalAlignment="Center"/>
+                    <TextBlock x:Name="WelcomeText" Foreground="#A5D6A7" FontSize="12" Margin="0,5,0,0" TextWrapping="Wrap" HorizontalAlignment="Center"/>
+                </StackPanel>
+
+                <StackPanel Grid.Row="1">
+                    <Button Content="📊 Каталог" Click="BtnCatalog_Click" Style="{StaticResource MenuButtonStyle}"/>
+                    <Button Content="💰 Материалы" Click="BtnMaterials_Click" Style="{StaticResource MenuButtonStyle}"/>
+                    <Button Content="🏭 Процессы" Click="BtnProcesses_Click" Style="{StaticResource MenuButtonStyle}"/>
+                    <Button Content="📈 Анализ себестоимости" Click="BtnAnalysis_Click" Style="{StaticResource MenuButtonStyle}"/>
+                    <Button Content="⚙️ Настройки" Click="BtnSettings_Click" Style="{StaticResource MenuButtonStyle}"/>
+                </StackPanel>
+
+                <Button Grid.Row="2" Content="🚪 Выйти" Click="LogoutButton_Click" Style="{StaticResource MenuButtonStyle}" Foreground="#FFCDD2" Margin="0,0,0,20"/>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <Border Background="White" Padding="25,15" Margin="20,20,20,0" CornerRadius="8">
+                <TextBlock x:Name="PageTitle" Text="Добро пожаловать" FontSize="20" FontWeight="Bold" Foreground="#2E7D32"/>
+            </Border>
+
+            <Border Grid.Row="1" Background="White" Margin="20" CornerRadius="8" Padding="15">
+                <TextBlock Text="Выберите раздел в меню слева" FontSize="20" Foreground="#BDBDBD" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

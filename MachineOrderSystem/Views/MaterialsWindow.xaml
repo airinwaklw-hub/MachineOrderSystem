@@ -1,0 +1,57 @@
+<Window x:Class="MachineOrderSystem.Client.Views.MaterialsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Справочник материалов" Height="600" Width="1000" WindowStartupLocation="CenterScreen">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Справочник материалов" FontSize="24" FontWeight="Bold" Foreground="#2E7D32" Margin="0,0,0,15"/>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,15">
+            <TextBlock Text="Поиск по названию:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+            <TextBox x:Name="SearchBox" Width="250" Height="30" TextChanged="SearchBox_TextChanged"/>
+        </StackPanel>
+
+        <Border Grid.Row="2" Background="White" CornerRadius="8" Padding="10">
+            <DataGrid x:Name="MaterialsGrid" SelectionMode="Single" AutoGenerateColumns="False">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
+                    <DataGridTextColumn Header="Название" Binding="{Binding Name}" Width="*"/>
+                    <DataGridTextColumn Header="Ед. изм." Binding="{Binding Unit}" Width="80"/>
+                    <DataGridTextColumn Header="Цена" Width="120">
+                        <DataGridTextColumn.Binding>
+                            <MultiBinding StringFormat="{}{0:N2} {1}">
+                                <Binding Path="Price"/>
+                                <Binding Path="Currency"/>
+                            </MultiBinding>
+                        </DataGridTextColumn.Binding>
+                    </DataGridTextColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+
+        <WrapPanel Grid.Row="3" Margin="0,15,0,0">
+            <TextBox x:Name="NameBox" Width="150" Height="30" Margin="0,0,10,0" ToolTip="Название"/>
+            <ComboBox x:Name="UnitCombo" Width="70" Height="30" Margin="0,0,10,0">
+                <ComboBoxItem Content="кг" IsSelected="True"/>
+                <ComboBoxItem Content="шт"/>
+                <ComboBoxItem Content="м"/>
+            </ComboBox>
+            <TextBox x:Name="PriceBox" Width="80" Height="30" Margin="0,0,10,0" ToolTip="Цена"/>
+            <ComboBox x:Name="CurrencyCombo" Width="80" Height="30" Margin="0,0,15,0">
+                <ComboBoxItem Content="руб." IsSelected="True"/>
+                <ComboBoxItem Content="$"/>
+                <ComboBoxItem Content="€"/>
+                <ComboBoxItem Content="Br"/>
+            </ComboBox>
+            <Button Content="Добавить" Width="110" Height="30" Click="AddMaterial_Click" Margin="0,0,10,0"/>
+            <Button Content="Удалить" Width="110" Height="30" Click="DeleteMaterial_Click" Style="{StaticResource DangerButton}" Margin="0,0,10,0"/>
+            <Button Content="Изменить" Width="110" Height="30" Click="EditMaterial_Click" Background="#FF9800"/>
+        </WrapPanel>
+    </Grid>
+</Window>

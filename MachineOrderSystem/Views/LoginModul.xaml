@@ -1,0 +1,29 @@
+<Window x:Class="MachineOrderSystem.Client.Views.LoginModul"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Авторизация" Height="500" Width="400" WindowStartupLocation="CenterScreen">
+    <!-- Ваш код интерфейса (карточка, поля, кнопки) остается без изменений -->
+    <Grid>
+        <Border Background="White" CornerRadius="10" Width="320" Padding="30" VerticalAlignment="Center" HorizontalAlignment="Center">
+            <Border.Effect>
+                <DropShadowEffect Color="#A5D6A7" BlurRadius="20" ShadowDepth="3" Opacity="0.5"/>
+            </Border.Effect>
+            <StackPanel>
+                <!-- ЛОГОТИП -->
+
+                <TextBlock Text="Вход в систему" FontSize="24" FontWeight="Bold" Foreground="#2E7D32" HorizontalAlignment="Center" Margin="0,0,0,25"/>
+                
+                <TextBlock Text="Логин" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                <TextBox x:Name="LoginTextBox" Height="30" Margin="0,0,0,15"/>
+                
+                <TextBlock Text="Пароль" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                <PasswordBox x:Name="PasswordBox" Height="30" Margin="0,0,0,10"/>
+                
+                <!-- Ошибка (появится, если ввести неверный пароль) -->
+                <TextBlock x:Name="ErrorText" Foreground="#D32F2F" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,15"/>
+                
+                <Button Content="ВОЙТИ" Height="40" Click="LoginButton_Click" FontSize="16"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

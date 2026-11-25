@@ -1,0 +1,107 @@
+<Window x:Class="MachineOrderSystem.Client.Views.OrdersWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Производственные заказы" Height="750" Width="1300" WindowStartupLocation="CenterScreen" Background="#F4F6F8">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Производственные заказы" FontSize="24" FontWeight="Bold" Foreground="#2E7D32" Margin="0,0,0,15"/>
+
+        <!-- Панель поиска -->
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,15">
+            <TextBlock Text="Поиск (Заказ/Компания):" VerticalAlignment="Center" Margin="0,0,10,0"/>
+            <TextBox x:Name="SearchBox" Width="250" Height="30" TextChanged="SearchBox_TextChanged"/>
+        </StackPanel>
+
+        <!-- Форма создания заказа -->
+        <Border Grid.Row="2" Background="White" CornerRadius="8" Padding="15" Margin="0,0,0,15">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Строка 1 -->
+                <WrapPanel Grid.Row="0" Margin="0,0,0,10">
+                    <TextBlock Text="№ Заказа:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                    <TextBox x:Name="OrderNumberBox" Width="100" Height="30" Margin="0,0,15,0" IsReadOnly="True" Background="#EEEEEE" ToolTip="Генерируется автоматически"/>
+
+                    <TextBlock Text="Компания:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                    <TextBox x:Name="CompanyBox" Width="150" Height="30" Margin="0,0,15,0"/>
+
+                    <TextBlock Text="Основание:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                    <ComboBox x:Name="BasisCombo" Width="150" Height="30" Margin="0,0,15,0">
+                        <ComboBoxItem Content="Договор с клиентом" IsSelected="True"/>
+                        <ComboBoxItem Content="План продаж"/>
+                        <ComboBoxItem Content="Внутренний заказ"/>
+                    </ComboBox>
+
+                    <TextBlock Text="Гарантия (мес.):" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                    <ComboBox x:Name="WarrantyCombo" Width="80" Height="30" Margin="0,0,15,0">
+                        <ComboBoxItem Content="12" IsSelected="True"/>
+                        <ComboBoxItem Content="24"/>
+                        <ComboBoxItem Content="36"/>
+                    </ComboBox>
+                </WrapPanel>
+
+                <!-- Строка 2 -->
+                <WrapPanel Grid.Row="1">
+                    <TextBlock Text="Продукт:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                    <ComboBox x:Name="ProductCombo" Width="180" Height="30" DisplayMemberPath="Name" Margin="0,0,15,0"/>
+
+                    <TextBlock Text="Кол-во:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                    <TextBox x:Name="QtyBox" Width="50" Height="30" Text="1" Margin="0,0,15,0"/>
+
+                    <TextBlock Text="Начало:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                    <DatePicker x:Name="StartDatePicker" Width="120" Margin="0,0,15,0"/>
+
+                    <TextBlock Text="К сроку:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                    <DatePicker x:Name="EndDatePicker" Width="120" Margin="0,0,15,0"/>
+
+                    <Button Content="Сформировать заявку" Width="160" Height="30" Click="CreateOrder_Click" Background="#4CAF50" Foreground="White" FontWeight="Bold"/>
+                </WrapPanel>
+            </Grid>
+        </Border>
+
+        <!-- Панель статусов и таблица -->
+        <Border Grid.Row="3" Background="White" CornerRadius="8" Padding="15">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Управление статусами и архивация -->
+                <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+                    <TextBlock Text="Сменить статус:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                    <ComboBox x:Name="StatusCombo" Width="150" Height="30" Margin="0,0,10,0"/>
+                    <Button Content="Применить" Width="120" Height="30" Click="UpdateStatus_Click" Margin="0,0,10,0"/>
+                    <Button Content="Обновить" Width="120" Height="30" Click="Refresh_Click" Background="#607D8B" Margin="0,0,10,0"/>
+                    <Button Content="Удалить" Width="120" Height="30" Click="DeleteOrder_Click" Style="{StaticResource DangerButton}" Margin="0,0,10,0"/>
+
+                    <!-- Кнопка архивации (появляется для админа) -->
+                    <Button x:Name="ArchiveButton" Content="В архив" Width="120" Height="30" Click="Archive_Click" Background="#9E9E9E" Foreground="White" Visibility="Collapsed"/>
+                </StackPanel>
+
+                <!-- Таблица -->
+                <DataGrid x:Name="OrdersGrid" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
+                        <DataGridTextColumn Header="№ Заказа" Binding="{Binding OrderNumber}" Width="120"/>
+                        <DataGridTextColumn Header="Компания" Binding="{Binding CompanyName}" Width="*"/>
+                        <DataGridTextColumn Header="Продукт" Binding="{Binding Product.Name}" Width="150"/>
+                        <DataGridTextColumn Header="Кол-во" Binding="{Binding Quantity}" Width="70"/>
+                        <DataGridTextColumn Header="Себестоимость" Binding="{Binding NormCost, StringFormat=\{0:N2\} р.}" Width="120"/>
+                        <DataGridTextColumn Header="Итоговая" Binding="{Binding TotalPrice, StringFormat=\{0:N2\} р.}" Width="120"/>
+                        <DataGridTextColumn Header="Статус" Binding="{Binding Status}" Width="120"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

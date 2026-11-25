@@ -1,0 +1,20 @@
+<Window x:Class="MachineOrderSystem.Client.View.EditProcessWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Изменение процесса" Height="350" Width="400" WindowStartupLocation="CenterScreen">
+    <StackPanel Margin="20">
+        <TextBlock Text="Название процесса:" Margin="0,5,0,5"/>
+        <TextBox x:Name="NameBox" Height="25"/>
+
+        <TextBlock Text="Подразделение:" Margin="0,10,0,5"/>
+        <TextBox x:Name="DeptBox" Height="25"/>
+
+        <TextBlock Text="Время (ч):" Margin="0,10,0,5"/>
+        <TextBox x:Name="TimeBox" Height="25"/>
+
+        <TextBlock Text="Стоимость часа (руб.):" Margin="0,10,0,5"/>
+        <TextBox x:Name="CostBox" Height="25"/>
+
+        <Button Content="Сохранить" Height="35" Margin="0,20,0,0" Click="Save_Click" Background="#4CAF50" Foreground="White" FontWeight="Bold"/>
+    </StackPanel>
+</Window>

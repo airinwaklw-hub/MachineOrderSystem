@@ -1,0 +1,105 @@
+<Window x:Class="MachineOrderSystem.Client.Views.CatalogWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Каталог продукции (Спецификация и Маршрут)" Height="700" Width="1050" 
+        WindowStartupLocation="CenterScreen" Background="#F4F6F8">
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Выбор продукта (ДОБАВЛЕН ПОИСК) -->
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,15">
+            <TextBlock Text="Выберите изделие:" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,10,0"/>
+            <ComboBox x:Name="ProductCombo" Width="300" Height="30" DisplayMemberPath="Name" 
+                      IsEditable="True" IsTextSearchEnabled="True" 
+                      SelectionChanged="ProductCombo_SelectionChanged"/>
+        </StackPanel>
+
+        <!-- Панели добавления и удаления -->
+        <Grid Grid.Row="1" Margin="0,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Материалы -->
+            <WrapPanel Grid.Column="0">
+                <TextBlock Text="Материал:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                <ComboBox x:Name="MaterialCombo" Width="130" Height="30" DisplayMemberPath="Name" 
+                          IsEditable="True" IsTextSearchEnabled="True" Margin="0,0,5,0"/>
+                <TextBox x:Name="MatQtyBox" Width="40" Height="30" Margin="0,0,5,0" Text="1" ToolTip="Количество"/>
+                <Button Content="+" Width="35" Height="30" Click="AddMaterial_Click" Background="#4CAF50" Foreground="White" Margin="0,0,5,0" ToolTip="Добавить материал"/>
+                <Button Content="Удалить" Width="80" Height="30" Click="DeleteMaterial_Click" Style="{StaticResource DangerButton}" ToolTip="Удалить выбранный материал"/>
+            </WrapPanel>
+
+            <!-- Процессы -->
+            <WrapPanel Grid.Column="1">
+                <TextBlock Text="Процесс:" VerticalAlignment="Center" Margin="10,0,5,0"/>
+                <ComboBox x:Name="ProcessCombo" Width="130" Height="30" DisplayMemberPath="Name" 
+                          IsEditable="True" IsTextSearchEnabled="True" Margin="0,0,5,0"/>
+                <Button Content="+" Width="35" Height="30" Click="AddProcess_Click" Background="#FF9800" Foreground="White" Margin="0,0,5,0" ToolTip="Добавить процесс"/>
+                <Button Content="Удалить" Width="80" Height="30" Click="DeleteProcess_Click" Style="{StaticResource DangerButton}" ToolTip="Удалить выбранный процесс"/>
+            </WrapPanel>
+        </Grid>
+
+        <!-- Таблицы -->
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <GroupBox Header="Материалы (Спецификация)" Grid.Column="0" Margin="0,0,5,0" Padding="5">
+                <DataGrid x:Name="BomGrid" AutoGenerateColumns="False" IsReadOnly="False" SelectionMode="Single" Background="White" RowBackground="White" AlternatingRowBackground="#F9FBE7" CellEditEnding="BomGrid_CellEditEnding">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Материал" Binding="{Binding Material.Name}" IsReadOnly="True" Width="*"/>
+                        <DataGridTextColumn Header="Кол-во" Binding="{Binding Quantity}" Width="70"/>
+                        <DataGridTextColumn Header="Цена/ед." IsReadOnly="True" Width="120">
+                            <DataGridTextColumn.Binding>
+                                <MultiBinding StringFormat="{}{0:N2} {1}">
+                                    <Binding Path="Material.Price"/>
+                                    <Binding Path="Material.Currency"/>
+                                </MultiBinding>
+                            </DataGridTextColumn.Binding>
+                        </DataGridTextColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </GroupBox>
+
+            <GroupBox Header="Технологический маршрут" Grid.Column="1" Margin="5,0,0,0" Padding="5">
+                <DataGrid x:Name="ProcessGrid" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single" Background="White" RowBackground="White" AlternatingRowBackground="#F9FBE7">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Процесс" Binding="{Binding Process.Name}" Width="*"/>
+                        <DataGridTextColumn Header="Время (ч)" Binding="{Binding Process.StandardTime}" Width="80"/>
+                        <DataGridTextColumn Header="Стоимость часа" Width="120">
+                            <DataGridTextColumn.Binding>
+                                <MultiBinding StringFormat="{}{0:N2} {1}">
+                                    <Binding Path="Process.CostPerHour"/>
+                                    <Binding Path="Process.Currency"/>
+                                </MultiBinding>
+                            </DataGridTextColumn.Binding>
+                        </DataGridTextColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </GroupBox>
+        </Grid>
+
+        <!-- Итог -->
+        <Border Grid.Row="3" Background="#E8F5E9" Padding="15" Margin="0,15,0,0" CornerRadius="8" BorderBrush="#C8E6C9" BorderThickness="1">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="CostResultText" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center" 
+                           Text="Выберите изделие и нажмите кнопку для расчета" TextWrapping="Wrap" LineHeight="22" Foreground="#1B5E20" Margin="0,0,15,0"/>
+                <Button Grid.Column="1" Content="РАССЧИТАТЬ ПОЛНУЮ СЕБЕСТОИМОСТЬ" Width="300" Height="50" 
+                        Click="Calculate_Click" Background="#2E7D32" Foreground="White" FontWeight="Bold" VerticalAlignment="Center"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
