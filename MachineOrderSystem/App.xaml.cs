@@ -1,4 +1,4 @@
-﻿using MachineOrderSystem.Client.Views;
+using MachineOrderSystem.Client.Views;
 using MachineOrderSystem.Data;
 using MachineOrderSystem.DTO;
 using MachineOrderSystem.Server.Services;
@@ -27,16 +27,42 @@ namespace MachineOrderSystem
 
         private void StartServer()
         {
+            // Подбираем свободный порт: 9999, если занят — 10000, 10001 и т.д.
+            // Это позволяет запускать несколько копий программы одновременно:
+            // первая копия занимает 9999, вторая — следующий свободный порт,
+            // и ошибка «разрешается только одно использование адреса сокета» не возникает.
+            TcpListener? listener = null;
+            for (int port = 9999; port <= 10009 && listener == null; port++)
+            {
+                try
+                {
+                    var candidate = new TcpListener(IPAddress.Loopback, port);
+                    candidate.Start();
+                    listener = candidate;
+                }
+                catch (SocketException)
+                {
+                    // Порт занят другой копией программы — пробуем следующий
+                }
+            }
+
+            // Все порты заняты: работаем без TCP-слушателя. Интерфейс при этом
+            // полностью работоспособен, так как клиент обращается к серверной
+            // логике напрямую через ProcessRequest в этом же процессе.
+            if (listener == null) return;
+
             try
             {
-                var listener = new TcpListener(IPAddress.Loopback, 9999);
-                listener.Start();
                 var authService = new AuthService();
                 while (true)
                 {
                     var client = listener.AcceptTcpClient();
                     Task.Run(() => HandleClient(client, authService));
                 }
+            }
+            catch (SocketException)
+            {
+                // Слушатель остановлен при закрытии программы — это не ошибка
             }
             catch (Exception ex)
             {
