@@ -1,0 +1,39 @@
+<Window x:Class="MachineOrderSystem.Client.Views.ArchiveWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Архив заказов" Height="650" Width="1200" WindowStartupLocation="CenterScreen" Background="#F4F6F8">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Архив заказов" FontSize="24" FontWeight="Bold" Foreground="#2E7D32" Margin="0,0,0,15"/>
+
+        <!-- Панель действий -->
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,15">
+            <TextBlock Text="Поиск (Заказ/Компания):" VerticalAlignment="Center" Margin="0,0,10,0"/>
+            <TextBox x:Name="SearchBox" Width="250" Height="30" TextChanged="SearchBox_TextChanged" Margin="0,0,15,0"/>
+            <Button Content="Обновить" Width="110" Height="30" Click="Refresh_Click" Background="#607D8B" Foreground="White" Margin="0,0,10,0"/>
+            <Button Content="Вернуть из архива" Width="150" Height="30" Click="Restore_Click" Background="#4CAF50" Foreground="White" FontWeight="Bold" Margin="0,0,10,0"/>
+            <Button Content="Удалить навсегда" Width="140" Height="30" Click="Delete_Click" Style="{StaticResource DangerButton}"/>
+        </StackPanel>
+
+        <!-- Таблица архивных заказов -->
+        <Border Grid.Row="2" Background="White" CornerRadius="8" Padding="15">
+            <DataGrid x:Name="OrdersGrid" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
+                    <DataGridTextColumn Header="№ Заказа" Binding="{Binding OrderNumber}" Width="120"/>
+                    <DataGridTextColumn Header="Компания" Binding="{Binding CompanyName}" Width="*"/>
+                    <DataGridTextColumn Header="Продукт" Binding="{Binding Product.Name}" Width="150"/>
+                    <DataGridTextColumn Header="Кол-во" Binding="{Binding Quantity}" Width="70"/>
+                    <DataGridTextColumn Header="Себестоимость" Binding="{Binding NormCost, StringFormat=\{0:N2\} р.}" Width="120"/>
+                    <DataGridTextColumn Header="Итоговая" Binding="{Binding TotalPrice, StringFormat=\{0:N2\} р.}" Width="120"/>
+                    <DataGridTextColumn Header="Статус" Binding="{Binding Status}" Width="120"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+    </Grid>
+</Window>

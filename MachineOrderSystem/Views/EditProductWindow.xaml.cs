@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
@@ -11,11 +11,21 @@ namespace MachineOrderSystem.Client.Views
     {
         private ServerClient _client = new ServerClient();
         private Product _product;
+        private readonly bool _canEditPrice;
 
-        public EditProductWindow(Product product)
+        public EditProductWindow(Product product, bool canEditPrice = true)
         {
             InitializeComponent();
             _product = product;
+            _canEditPrice = canEditPrice;
+            if (!_canEditPrice)
+            {
+                // Денежные поля администратору недоступны: цену и себестоимости устанавливает только экономист
+                PriceBox.IsEnabled = false;
+                HistoricalCostBox.IsEnabled = false;
+                PlannedCostBox.IsEnabled = false;
+                CurrencyCombo.IsEnabled = false;
+            }
 
             // Заполняем поля текущими данными
             IdBox.Text = _product.Id.ToString();
@@ -38,28 +48,37 @@ namespace MachineOrderSystem.Client.Views
 
         private async void Save_Click(object sender, RoutedEventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(NameBox.Text) || !decimal.TryParse(PriceBox.Text, out decimal price))
+            if (string.IsNullOrWhiteSpace(NameBox.Text))
             {
-                MessageBox.Show("Заполните корректно название и цену!");
+                MessageBox.Show("Заполните название!");
                 return;
             }
 
             // Обновляем данные
             _product.Name = NameBox.Text;
             _product.Code = CodeBox.Text;
-            _product.NormPrice = price;
-            _product.Currency = (CurrencyCombo.SelectedItem as ComboBoxItem)?.Content.ToString() ?? "руб.";
 
-            // Парсим себестоимости
-            if (decimal.TryParse(HistoricalCostBox.Text, out decimal hist))
-                _product.HistoricalCost = hist;
-            else
-                _product.HistoricalCost = null;
+            // Цену и себестоимости может изменять только экономист (у администратора поля заблокированы)
+            if (_canEditPrice)
+            {
+                if (!decimal.TryParse(PriceBox.Text, out decimal price))
+                {
+                    MessageBox.Show("Заполните корректно цену!");
+                    return;
+                }
+                _product.NormPrice = price;
+                _product.Currency = (CurrencyCombo.SelectedItem as ComboBoxItem)?.Content.ToString() ?? "руб.";
 
-            if (decimal.TryParse(PlannedCostBox.Text, out decimal plan))
-                _product.PlannedCost = plan;
-            else
-                _product.PlannedCost = null;
+                if (decimal.TryParse(HistoricalCostBox.Text, out decimal hist))
+                    _product.HistoricalCost = hist;
+                else
+                    _product.HistoricalCost = null;
+
+                if (decimal.TryParse(PlannedCostBox.Text, out decimal plan))
+                    _product.PlannedCost = plan;
+                else
+                    _product.PlannedCost = null;
+            }
 
             try
             {

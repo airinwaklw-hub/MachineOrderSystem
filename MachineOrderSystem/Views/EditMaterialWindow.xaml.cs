@@ -1,4 +1,4 @@
-﻿using MachineOrderSystem.Client.Services;
+using MachineOrderSystem.Client.Services;
 using System.Windows;
 using MachineOrderSystem.Shared.Models;
 
@@ -8,11 +8,19 @@ namespace MachineOrderSystem.Client.View // <-- Должно совпадать 
     {
         private ServerClient _client = new ServerClient();
         private Material _material;
+        private readonly bool _canEditPrice;
 
-        public EditMaterialWindow(Material material)
+        public EditMaterialWindow(Material material, bool canEditPrice = true)
         {
             InitializeComponent();
             _material = material;
+            _canEditPrice = canEditPrice;
+            if (!_canEditPrice)
+            {
+                // Администратор видит цену, но изменить её может только экономист
+                PriceBox.IsEnabled = false;
+                PriceBox.ToolTip = "Цену устанавливает экономист";
+            }
             NameBox.Text = _material.Name;
             UnitBox.Text = _material.Unit;
             PriceBox.Text = _material.Price.ToString();
@@ -20,7 +28,9 @@ namespace MachineOrderSystem.Client.View // <-- Должно совпадать 
 
         private async void Save_Click(object sender, RoutedEventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(NameBox.Text) || !decimal.TryParse(PriceBox.Text, out decimal price))
+            decimal price = (decimal)_material.Price;
+            if (string.IsNullOrWhiteSpace(NameBox.Text) ||
+                (_canEditPrice && !decimal.TryParse(PriceBox.Text, out price)))
             {
                 MessageBox.Show("Введите корректные данные!");
                 return;

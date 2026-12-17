@@ -1,4 +1,4 @@
-﻿using System.Windows;
+using System.Windows;
 using MachineOrderSystem.Shared.Models;
 
 namespace MachineOrderSystem.Client.Views
@@ -15,8 +15,8 @@ namespace MachineOrderSystem.Client.Views
         }
 
         private void BtnCatalog_Click(object sender, RoutedEventArgs e) => new CatalogWindow().ShowDialog();
-        private void BtnMaterials_Click(object sender, RoutedEventArgs e) => new MaterialsWindow().ShowDialog();
-        private void BtnProcesses_Click(object sender, RoutedEventArgs e) => new ProcessesWindow().ShowDialog();
+        private void BtnMaterials_Click(object sender, RoutedEventArgs e) => new MaterialsWindow(canEditPrice: true).ShowDialog();
+        private void BtnProcesses_Click(object sender, RoutedEventArgs e) => new ProcessesWindow(canEditPrice: true).ShowDialog();
         private void BtnAnalysis_Click(object sender, RoutedEventArgs e) => new CostAnalysisWindow().ShowDialog();
         private void BtnSettings_Click(object sender, RoutedEventArgs e) => new SettingsWindow().ShowDialog();
 

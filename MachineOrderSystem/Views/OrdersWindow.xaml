@@ -84,8 +84,8 @@
                     <Button Content="Обновить" Width="120" Height="30" Click="Refresh_Click" Background="#607D8B" Margin="0,0,10,0"/>
                     <Button Content="Удалить" Width="120" Height="30" Click="DeleteOrder_Click" Style="{StaticResource DangerButton}" Margin="0,0,10,0"/>
 
-                    <!-- Кнопка архивации (появляется для админа) -->
-                    <Button x:Name="ArchiveButton" Content="В архив" Width="120" Height="30" Click="Archive_Click" Background="#9E9E9E" Foreground="White" Visibility="Collapsed"/>
+                    <!-- Кнопка архивации готового заказа -->
+                    <Button x:Name="ArchiveButton" Content="В архив" Width="120" Height="30" Click="Archive_Click" Background="#9E9E9E" Foreground="White"/>
                 </StackPanel>
 
                 <!-- Таблица -->

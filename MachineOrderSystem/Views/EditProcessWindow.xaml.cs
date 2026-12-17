@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Windows;
 using MachineOrderSystem.Client.Services;
 using MachineOrderSystem.Shared.Models;
@@ -9,11 +9,19 @@ namespace MachineOrderSystem.Client.View // <-- Должно совпадать 
     {
         private ServerClient _client = new ServerClient();
         private ProductionProcess _process;
+        private readonly bool _canEditPrice;
 
-        public EditProcessWindow(ProductionProcess process)
+        public EditProcessWindow(ProductionProcess process, bool canEditPrice = true)
         {
             InitializeComponent();
             _process = process;
+            _canEditPrice = canEditPrice;
+            if (!_canEditPrice)
+            {
+                // Администратор видит стоимость часа, но изменить её может только экономист
+                CostBox.IsEnabled = false;
+                CostBox.ToolTip = "Стоимость часа устанавливает экономист";
+            }
             NameBox.Text = _process.Name;
             DeptBox.Text = _process.Department;
             TimeBox.Text = _process.StandardTime.ToString();
@@ -22,7 +30,9 @@ namespace MachineOrderSystem.Client.View // <-- Должно совпадать 
 
         private async void Save_Click(object sender, RoutedEventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(NameBox.Text) || !decimal.TryParse(TimeBox.Text, out decimal time) || !decimal.TryParse(CostBox.Text, out decimal cost))
+            decimal cost = (decimal)_process.CostPerHour;
+            if (string.IsNullOrWhiteSpace(NameBox.Text) || !decimal.TryParse(TimeBox.Text, out decimal time) ||
+                (_canEditPrice && !decimal.TryParse(CostBox.Text, out cost)))
             {
                 MessageBox.Show("Введите корректные данные!");
                 return;

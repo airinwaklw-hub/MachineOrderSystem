@@ -29,8 +29,14 @@ namespace MachineOrderSystem.Client.Views
             try
             {
                 string json = await _client.SendCommandAsync("GET_ORDERS");
-                _allOrders = JsonConvert.DeserializeObject<List<ProductionOrder>>(json);
+                var orders = JsonConvert.DeserializeObject<List<ProductionOrder>>(json)
+                             ?? new List<ProductionOrder>();
+
+                // В отчётах архивные заказы не показываем
+                _allOrders = orders.Where(o => o.Status != "В архиве").ToList();
+
                 OrdersGrid.ItemsSource = _allOrders;
+                UpdateExportButtonState();
             }
             catch (Exception ex) { MessageBox.Show("Ошибка загрузки: " + ex.Message); }
         }
@@ -48,11 +54,41 @@ namespace MachineOrderSystem.Client.Views
                     (o.CompanyName != null && o.CompanyName.ToLower().Contains(search))).ToList();
         }
 
+        // Экспорт в Word доступен только при выборе ровно ОДНОГО заказа
+        private void OrdersGrid_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            UpdateExportButtonState();
+        }
+
+        private void UpdateExportButtonState()
+        {
+            // Кнопку ищем по имени во время выполнения, а не по сгенерированному полю —
+            // так код не зависит от перегенерации ReportsWindow.g.cs в Visual Studio
+            if (FindName("ExportWordButton") is not Button exportButton) return;
+
+            bool exactlyOneSelected = OrdersGrid.SelectedItems.Count == 1
+                                      && OrdersGrid.SelectedItem is ProductionOrder;
+            exportButton.IsEnabled = exactlyOneSelected;
+            exportButton.ToolTip = exactlyOneSelected
+                ? "Сформировать отчёт Word по выбранному заказу"
+                : "Сначала выберите один заказ в таблице";
+        }
+
         private async void ExportWord_Click(object sender, RoutedEventArgs e)
         {
-            if (OrdersGrid.SelectedItem is not ProductionOrder selectedOrder)
+            // Отчёт формируется только по одному выбранному заказу
+            if (OrdersGrid.SelectedItems.Count != 1 ||
+                OrdersGrid.SelectedItem is not ProductionOrder selectedOrder)
             {
-                MessageBox.Show("Выберите заказ из таблицы для формирования отчета!");
+                MessageBox.Show("Для экспорта в Word выберите ровно ОДИН заказ в таблице!",
+                    "Экспорт в Word", MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+
+            if (selectedOrder.Status == "В архиве")
+            {
+                MessageBox.Show("Архивные заказы в отчёты не включаются!",
+                    "Экспорт в Word", MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
 

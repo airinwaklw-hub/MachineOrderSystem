@@ -1,4 +1,4 @@
-﻿using MachineOrderSystem.Client.Services;
+using MachineOrderSystem.Client.Services;
 using MachineOrderSystem.Client.View;
 using MachineOrderSystem.Shared.Models;
 using Newtonsoft.Json;
@@ -11,10 +11,19 @@ namespace MachineOrderSystem.Client.Views // Обязательно с букв�
     public partial class ProcessesWindow : Window
     {
         private ServerClient _client = new ServerClient();
+        private readonly bool _canEditPrice;
 
-        public ProcessesWindow()
+        public ProcessesWindow(bool canEditPrice = true)
         {
             InitializeComponent();
+            _canEditPrice = canEditPrice;
+            if (!_canEditPrice)
+            {
+                // Стоимость часа устанавливает только экономист
+                CostBox.IsEnabled = false;
+                CostBox.Text = "0";
+                CostBox.ToolTip = "Стоимость часа устанавливает экономист";
+            }
             Loaded += (s, e) => LoadData();
         }
 
@@ -33,9 +42,10 @@ namespace MachineOrderSystem.Client.Views // Обязательно с букв�
 
         private async void AddProcess_Click(object sender, RoutedEventArgs e)
         {
+            decimal cost = 0;
             if (string.IsNullOrWhiteSpace(NameBox.Text) ||
                 !decimal.TryParse(TimeBox.Text, out decimal time) ||
-                !decimal.TryParse(CostBox.Text, out decimal cost))
+                (_canEditPrice && !decimal.TryParse(CostBox.Text, out cost)))
             {
                 MessageBox.Show("Заполните все поля корректно (время и стоимость — числа)!");
                 return;
@@ -67,7 +77,7 @@ namespace MachineOrderSystem.Client.Views // Обязательно с букв�
                 return;
             }
 
-            var editWin = new EditProcessWindow(selectedProc);
+            var editWin = new EditProcessWindow(selectedProc, _canEditPrice);
             editWin.ShowDialog();
             LoadData(); // Обновляем таблицу после закрытия окна
         }

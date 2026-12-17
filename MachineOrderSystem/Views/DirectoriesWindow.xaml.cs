@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
@@ -13,10 +13,21 @@ namespace MachineOrderSystem.Client.Views
     {
         private ServerClient _client = new ServerClient();
         private List<Product> _allProducts = new List<Product>();
+        private readonly bool _canEditPrice;
 
-        public DirectoriesWindow()
+        public DirectoriesWindow(bool canEditPrice = true)
         {
             InitializeComponent();
+            _canEditPrice = canEditPrice;
+            if (!_canEditPrice)
+            {
+                // Цену и плановую себестоимость устанавливает только экономист
+                PriceBox.IsEnabled = false;
+                PriceBox.Text = "0";
+                PriceBox.ToolTip = "Цену устанавливает экономист";
+                PlannedCostBox.IsEnabled = false;
+                PlannedCostBox.ToolTip = "Себестоимость устанавливает экономист";
+            }
             LoadProducts();
         }
 
@@ -47,7 +58,9 @@ namespace MachineOrderSystem.Client.Views
         // Добавление
         private async void AddProduct_Click(object sender, RoutedEventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(NameBox.Text) || string.IsNullOrWhiteSpace(CodeBox.Text) || !decimal.TryParse(PriceBox.Text, out decimal price))
+            decimal price = 0;
+            if (string.IsNullOrWhiteSpace(NameBox.Text) || string.IsNullOrWhiteSpace(CodeBox.Text) ||
+                (_canEditPrice && !decimal.TryParse(PriceBox.Text, out price)))
             {
                 MessageBox.Show("Заполните корректно название, код и цену!");
                 return;
@@ -56,7 +69,7 @@ namespace MachineOrderSystem.Client.Views
             string currency = (CurrencyCombo.SelectedItem as ComboBoxItem)?.Content.ToString() ?? "руб.";
 
             decimal? plannedCost = null;
-            if (decimal.TryParse(PlannedCostBox.Text, out decimal pc))
+            if (_canEditPrice && decimal.TryParse(PlannedCostBox.Text, out decimal pc))
                 plannedCost = pc;
 
             var newProduct = new Product
@@ -107,7 +120,7 @@ namespace MachineOrderSystem.Client.Views
                 return;
             }
 
-            var editWin = new EditProductWindow(selectedProd);
+            var editWin = new EditProductWindow(selectedProd, _canEditPrice);
             editWin.ShowDialog();
             LoadProducts(); // Обновляем таблицу после закрытия
         }

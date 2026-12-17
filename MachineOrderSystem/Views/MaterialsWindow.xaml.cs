@@ -1,4 +1,4 @@
-﻿using MachineOrderSystem.Client.Services;
+using MachineOrderSystem.Client.Services;
 using MachineOrderSystem.Client.View;
 using MachineOrderSystem.Shared.Models;
 using Newtonsoft.Json;
@@ -14,10 +14,19 @@ namespace MachineOrderSystem.Client.Views
     {
         private ServerClient _client = new ServerClient();
         private List<Material> _allMaterials = new List<Material>();
+        private readonly bool _canEditPrice;
 
-        public MaterialsWindow()
+        public MaterialsWindow(bool canEditPrice = true)
         {
             InitializeComponent();
+            _canEditPrice = canEditPrice;
+            if (!_canEditPrice)
+            {
+                // Цену материала устанавливает только экономист
+                PriceBox.IsEnabled = false;
+                PriceBox.Text = "0";
+                PriceBox.ToolTip = "Цену устанавливает экономист";
+            }
             LoadData();
         }
 
@@ -43,7 +52,9 @@ namespace MachineOrderSystem.Client.Views
 
         private async void AddMaterial_Click(object sender, RoutedEventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(NameBox.Text) || !decimal.TryParse(PriceBox.Text, out decimal price))
+            decimal price = 0;
+            if (string.IsNullOrWhiteSpace(NameBox.Text) ||
+                (_canEditPrice && !decimal.TryParse(PriceBox.Text, out price)))
             {
                 MessageBox.Show("Заполните корректно название и цену!");
                 return;
@@ -80,7 +91,7 @@ namespace MachineOrderSystem.Client.Views
         private void EditMaterial_Click(object sender, RoutedEventArgs e)
         {
             if (MaterialsGrid.SelectedItem is not Material selectedMat) { MessageBox.Show("Выберите материал!"); return; }
-            var editWin = new EditMaterialWindow(selectedMat);
+            var editWin = new EditMaterialWindow(selectedMat, _canEditPrice);
             editWin.ShowDialog();
             LoadData();
         }

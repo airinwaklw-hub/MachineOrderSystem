@@ -4,6 +4,7 @@
         Title="Авторизация" Height="500" Width="400" WindowStartupLocation="CenterScreen">
     <!-- Ваш код интерфейса (карточка, поля, кнопки) остается без изменений -->
     <Grid>
+        <Grid.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#E8F5E9" Offset="0"/><GradientStop Color="#C8E6C9" Offset="1"/></LinearGradientBrush></Grid.Background>
         <Border Background="White" CornerRadius="10" Width="320" Padding="30" VerticalAlignment="Center" HorizontalAlignment="Center">
             <Border.Effect>
                 <DropShadowEffect Color="#A5D6A7" BlurRadius="20" ShadowDepth="3" Opacity="0.5"/>
@@ -11,18 +12,28 @@
             <StackPanel>
                 <!-- ЛОГОТИП -->
 
-                <TextBlock Text="Вход в систему" FontSize="24" FontWeight="Bold" Foreground="#2E7D32" HorizontalAlignment="Center" Margin="0,0,0,25"/>
+                <TextBlock Text="🏭" FontSize="40" HorizontalAlignment="Center" Margin="0,0,0,5"/>
+                <TextBlock Text="Вход в систему" FontSize="24" FontWeight="Bold" Foreground="#1B5E20" HorizontalAlignment="Center" Margin="0,0,0,5"/>
+                <TextBlock Text="Машиностроение • производственные заказы" FontSize="11" Foreground="#78909C" HorizontalAlignment="Center" Margin="0,0,0,20"/>
                 
                 <TextBlock Text="Логин" FontWeight="SemiBold" Margin="0,0,0,5"/>
                 <TextBox x:Name="LoginTextBox" Height="30" Margin="0,0,0,15"/>
                 
                 <TextBlock Text="Пароль" FontWeight="SemiBold" Margin="0,0,0,5"/>
-                <PasswordBox x:Name="PasswordBox" Height="30" Margin="0,0,0,10"/>
+                <Grid Height="30" Margin="0,0,0,10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="40"/>
+                    </Grid.ColumnDefinitions>
+                    <PasswordBox x:Name="PasswordBox" Grid.Column="0" Height="30"/>
+                    <TextBox x:Name="VisiblePasswordBox" Grid.Column="0" Height="30" Visibility="Collapsed"/>
+                    <Button x:Name="ShowPasswordButton" Grid.Column="1" Content="👁" Margin="5,0,-9,0" Click="ShowPassword_Click" ToolTip="Показать пароль" Background="#ECEFF1" Foreground="#37474F"/>
+                </Grid>
                 
                 <!-- Ошибка (появится, если ввести неверный пароль) -->
                 <TextBlock x:Name="ErrorText" Foreground="#D32F2F" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,15"/>
                 
-                <Button Content="ВОЙТИ" Height="40" Click="LoginButton_Click" FontSize="16"/>
+                <Button Content="ВОЙТИ" Height="40" Click="LoginButton_Click" FontSize="16" IsDefault="True"/>
             </StackPanel>
         </Border>
     </Grid>

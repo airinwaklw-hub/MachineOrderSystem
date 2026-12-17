@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Windows;
 using Newtonsoft.Json;
 using MachineOrderSystem.Server.Services; // Подключаем твой AuthService
@@ -14,6 +14,25 @@ namespace MachineOrderSystem.Client.Views
             InitializeComponent();
         }
 
+        // Показать / скрыть пароль (кнопка с глазом👁)
+        private void ShowPassword_Click(object sender, RoutedEventArgs e)
+        {
+            if (VisiblePasswordBox.Visibility == Visibility.Visible)
+            {
+                PasswordBox.Password = VisiblePasswordBox.Text;
+                VisiblePasswordBox.Visibility = Visibility.Collapsed;
+                PasswordBox.Visibility = Visibility.Visible;
+                ShowPasswordButton.Content = "👁";
+            }
+            else
+            {
+                VisiblePasswordBox.Text = PasswordBox.Password;
+                PasswordBox.Visibility = Visibility.Collapsed;
+                VisiblePasswordBox.Visibility = Visibility.Visible;
+                ShowPasswordButton.Content = "🙈";
+            }
+        }
+
         private void LoginButton_Click(object sender, RoutedEventArgs e)
         {
             try
@@ -22,10 +41,15 @@ namespace MachineOrderSystem.Client.Views
                 var authService = new AuthService();
 
                 // Формируем запрос
+                // Если пароль «подглядывают», текст берём из открытого поля
+                string password = VisiblePasswordBox.Visibility == Visibility.Visible
+                    ? VisiblePasswordBox.Text
+                    : PasswordBox.Password;
+
                 var req = new LoginRequest
                 {
                     Login = LoginTextBox.Text,
-                    Password = PasswordBox.Password
+                    Password = password
                 };
 
                 // Вызываем метод напрямую (без TCP-сокетов и портов)

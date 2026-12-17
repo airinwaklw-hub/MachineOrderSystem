@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
@@ -13,12 +13,18 @@ namespace MachineOrderSystem.Client.Views
     {
         private ServerClient _client = new ServerClient();
         private List<ProductionOrder> _allOrders = new List<ProductionOrder>();
+        private readonly User _currentUser;
 
         public OrdersWindow(User user)
         {
             InitializeComponent();
+            _currentUser = user;
             LoadData();
         }
+
+        // Активные заказы: архивные в общем списке не показываем (они доступны в окне «Архив заказов»)
+        private List<ProductionOrder> ActiveOrders() =>
+            _allOrders.Where(o => o.Status != "В архиве").ToList();
 
         public OrdersWindow()
         {
@@ -35,12 +41,12 @@ namespace MachineOrderSystem.Client.Views
                 // Загружаем заказы
                 string json = await _client.SendCommandAsync("GET_ORDERS");
                 _allOrders = JsonConvert.DeserializeObject<List<ProductionOrder>>(json);
-                OrdersGrid.ItemsSource = _allOrders;
+                OrdersGrid.ItemsSource = ActiveOrders();
 
                 // Заполняем статусы
                 StatusCombo.ItemsSource = new string[]
                 {
-                    "Обрабатывается", "Оформлен", "Изготавливается", "Готов", "В архиве", "Отменен"
+                    "Обрабатывается", "Оформлен", "Изготавливается", "Готов", "Отменен"
                 };
 
                 // Настройка дат по умолчанию
@@ -56,9 +62,9 @@ namespace MachineOrderSystem.Client.Views
         {
             string search = SearchBox.Text.ToLower();
             if (string.IsNullOrWhiteSpace(search))
-                OrdersGrid.ItemsSource = _allOrders;
+                OrdersGrid.ItemsSource = ActiveOrders();
             else
-                OrdersGrid.ItemsSource = _allOrders.Where(o =>
+                OrdersGrid.ItemsSource = ActiveOrders().Where(o =>
                     (o.OrderNumber != null && o.OrderNumber.ToLower().Contains(search)) ||
                     (o.CompanyName != null && o.CompanyName.ToLower().Contains(search))).ToList();
         }
@@ -94,7 +100,7 @@ namespace MachineOrderSystem.Client.Views
                 UnitPrice = unitPrice,
                 TotalPrice = totalPrice,
                 Status = "Обрабатывается",
-                CreatedByUserId = 1 // временно
+                CreatedByUserId = _currentUser?.Id ?? 1
             };
 
             try
@@ -156,9 +162,17 @@ namespace MachineOrderSystem.Client.Views
                 return;
             }
 
-            selectedOrder.Status = "В архиве";
-            await _client.SendCommandAsync("UPDATE_ORDER_STATUS", selectedOrder);
-            LoadData();
+            if (MessageBox.Show($"Отправить заказ №{selectedOrder.OrderNumber} в архив?\nЗаказ исчезнет из общего списка и будет доступен в окне «Архив заказов».",
+                    "Архивация заказа", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes)
+                return;
+
+            try
+            {
+                selectedOrder.Status = "В архиве";
+                await _client.SendCommandAsync("UPDATE_ORDER_STATUS", selectedOrder);
+                LoadData();
+            }
+            catch (Exception ex) { MessageBox.Show("Ошибка архивации: " + ex.Message); }
         }
     }
 }

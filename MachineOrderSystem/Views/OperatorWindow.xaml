@@ -10,7 +10,7 @@
         </Grid.ColumnDefinitions>
 
         <!-- Боковое меню -->
-        <Border Grid.Column="0" Background="#2E7D32">
+        <Border Grid.Column="0"><Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#1B5E20" Offset="0"/><GradientStop Color="#2E7D32" Offset="1"/></LinearGradientBrush></Border.Background>
             <Grid>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
@@ -29,6 +29,7 @@
                     <StackPanel Grid.Row="1">
                         <Button Content="📋 Заказы" Click="BtnOrders_Click" Style="{StaticResource MenuButtonStyle}"/>
                         <Button Content="📄 Отчеты" Click="BtnReports_Click" Style="{StaticResource MenuButtonStyle}"/>
+                        <Button Content="🗄️ Архив заказов" Click="BtnArchive_Click" Style="{StaticResource MenuButtonStyle}"/>
                     </StackPanel>
                 </StackPanel>
 

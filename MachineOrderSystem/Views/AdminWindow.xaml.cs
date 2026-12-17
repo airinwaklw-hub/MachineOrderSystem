@@ -1,4 +1,4 @@
-﻿using System.Windows;
+using System.Windows;
 using MachineOrderSystem.Shared.Models;
 
 namespace MachineOrderSystem.Client.Views
@@ -16,11 +16,11 @@ namespace MachineOrderSystem.Client.Views
             WelcomeText.Text = $"{user.FirstName} {user.LastName}\n(Администратор)";
         }
 
+        // Администратор управляет справочниками, но цены ему недоступны (canEditPrice: false)
+        private void BtnDirectories_Click(object sender, RoutedEventArgs e) => new DirectoriesWindow(canEditPrice: false).ShowDialog();
+        private void BtnMaterials_Click(object sender, RoutedEventArgs e) => new MaterialsWindow(canEditPrice: false).ShowDialog();
+        private void BtnProcesses_Click(object sender, RoutedEventArgs e) => new ProcessesWindow(canEditPrice: false).ShowDialog();
         private void BtnUsers_Click(object sender, RoutedEventArgs e) => new UsersWindow().ShowDialog();
-        private void BtnDirectories_Click(object sender, RoutedEventArgs e) => new DirectoriesWindow().ShowDialog();
-        private void BtnProcesses_Click(object sender, RoutedEventArgs e) => new ProcessesWindow().ShowDialog();
-        private void BtnMaterials_Click(object sender, RoutedEventArgs e) => new MaterialsWindow().ShowDialog();
-            private void BtnSettings_Click(object sender, RoutedEventArgs e) => new SettingsWindow().ShowDialog();
 
         private void LogoutButton_Click(object sender, RoutedEventArgs e)
         {

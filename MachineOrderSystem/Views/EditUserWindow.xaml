@@ -1,10 +1,15 @@
 <Window x:Class="MachineOrderSystem.Client.Views.EditUserWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Редактирование пользователя" Height="334" Width="400" WindowStartupLocation="CenterScreen">
+        Title="Редактирование пользователя" Height="430" Width="400" WindowStartupLocation="CenterScreen">
     <StackPanel Margin="20">
-        <TextBlock Text="Логин (не изменяется):" Margin="0,5,0,5"/>
-        <TextBox x:Name="LoginBox" Height="25" IsReadOnly="True" Background="#EEEEEE"/>
+        <TextBlock Text="Логин:" Margin="0,5,0,5"/>
+        <TextBox x:Name="LoginBox" Height="25"/>
+
+        <TextBlock Text="Новый пароль (пусто = не менять):" Margin="0,10,0,5"/>
+        <PasswordBox x:Name="NewPasswordBox" Height="25"/>
+
+        <TextBlock x:Name="AdminWarning" Text="Администратор: логин и пароль изменить нельзя" Foreground="#D32F2F" FontWeight="Bold" Margin="0,10,0,0" Visibility="Collapsed"/>
 
         <TextBlock Text="Имя:" Margin="0,10,0,5"/>
         <TextBox x:Name="FirstNameBox" Height="25"/>

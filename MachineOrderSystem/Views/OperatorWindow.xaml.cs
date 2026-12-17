@@ -1,4 +1,4 @@
-﻿using System.Windows;
+using System.Windows;
 using MachineOrderSystem.Shared.Models;
 
 namespace MachineOrderSystem.Client.Views
@@ -25,6 +25,11 @@ namespace MachineOrderSystem.Client.Views
         private void BtnReports_Click(object sender, RoutedEventArgs e)
         {
             new ReportsWindow().ShowDialog();
+        }
+
+        private void BtnArchive_Click(object sender, RoutedEventArgs e)
+        {
+            new ArchiveWindow().ShowDialog();
         }
     }
 }
